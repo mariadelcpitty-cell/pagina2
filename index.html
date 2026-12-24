@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2. ¿De qué trata el texto? — Comprendo lo que leo</title>
+<meta name="author" content="Maestra Domitila Ábrego">
+<meta name="description" content="Sección 2 interactiva sobre tema, idea principal e ideas secundarias con video de YouTube, resumen accesible DUA y actividad práctica.">
+<style>
+  :root {
+    --obsidian: #0F172A;
+    --slate-card: #1E293B;
+    --gold: #D4AF37;
+    --gold-soft: #FDE68A;
+    --bg: #F8FAFC;
+    --surface: #FFFFFF;
+    --text: #0F172A;
+    --muted: #475569;
+    --ok-bg: #ECFDF5;
+    --ok-text: #065F46;
+    --ok-border: #10B981;
+    --err-bg: #FEF2F2;
+    --err-text: #991B1B;
+    --err-border: #EF4444;
+    --font-size: 17px;
+  }
+  body.high-contrast {
+    --obsidian: #000000;
+    --slate-card: #000000;
+    --gold: #FFD700;
+    --gold-soft: #FFFF00;
+    --bg: #000000;
+    --surface: #111111;
+    --text: #FFFF00;
+    --muted: #FFE57F;
+    --ok-bg: #002B00;
+    --ok-text: #99FF99;
+    --err-bg: #2B0000;
+    --err-text: #FF9999;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Calibri, "Segoe UI", Arial, sans-serif;
+    font-size: var(--font-size);
+    line-height: 1.65;
+    background: var(--bg);
+    color: var(--text);
+  }
+  .hero {
+    background: radial-gradient(circle at top right, rgba(212,175,55,0.22), transparent 55%),
+                linear-gradient(135deg, var(--obsidian) 0%, var(--slate-card) 100%);
+    color: #FFFFFF;
+    padding: 30px 26px;
+    border-bottom: 4px solid var(--gold);
+  }
+  .hero-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(212,175,55,0.18);
+    color: var(--gold-soft);
+    border: 1px solid var(--gold);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.85em;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    margin: 0 0 8px 0;
+    font-size: 1.8em;
+    line-height: 1.2;
+  }
+  .hero p {
+    margin: 0;
+    color: #E2E8F0;
+    max-width: 620px;
+  }
+  .meta-pill {
+    background: rgba(15,23,42,0.75);
+    border: 1px solid rgba(212,175,55,0.55);
+    border-radius: 12px;
+    padding: 12px 16px;
+    min-width: 225px;
+    font-size: 0.88em;
+  }
+  .meta-pill div { margin-bottom: 4px; }
+  .meta-pill strong { color: var(--gold-soft); }
+
+  .a11y-bar {
+    background: var(--obsidian);
+    color: #FFFFFF;
+    padding: 10px 20px;
+    border-bottom: 1px solid rgba(212,175,55,0.35);
+  }
+  .a11y-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    font-size: 0.88em;
+  }
+  .a11y-bar button {
+    background: #FFFFFF;
+    color: #0F172A;
+    border: none;
+    border-radius: 6px;
+    padding: 5px 11px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .a11y-bar button.gold {
+    background: var(--gold);
+    color: #0F172A;
+  }
+  body.high-contrast .a11y-bar button {
+    background: #000000;
+    color: #FFD700;
+    border: 1px solid #FFD700;
+  }
+
+  .container {
+    max-width: 960px;
+    margin: 24px auto 44px auto;
+    padding: 0 18px;
+  }
+  .card {
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 4px 14px rgba(15,23,42,0.06);
+    border-top: 4px solid var(--gold);
+    margin-bottom: 20px;
+  }
+  .card h2, .card h3 {
+    margin-top: 0;
+    color: var(--obsidian);
+  }
+  body.high-contrast .card h2, body.high-contrast .card h3 { color: var(--gold); }
+
+  .video-wrap {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border-radius: 10px;
+    border: 2px solid var(--gold);
+    background: #000000;
+    margin: 14px 0 10px 0;
+  }
+  .video-wrap iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .video-note {
+    font-size: 0.9em;
+    color: var(--muted);
+    margin: 0 0 14px 0;
+  }
+  .video-note a { color: inherit; font-weight: bold; }
+
+  details {
+    background: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-top: 10px;
+  }
+  body.high-contrast details {
+    background: #181818;
+    border-color: var(--gold);
+  }
+  summary {
+    cursor: pointer;
+    font-weight: bold;
+    color: var(--obsidian);
+  }
+  body.high-contrast summary { color: var(--gold); }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 0.95em;
+  }
+  th, td {
+    border: 1px solid #CBD5E1;
+    padding: 11px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--obsidian);
+    color: #FFFFFF;
+  }
+  body.high-contrast th {
+    background: #000000;
+    color: var(--gold);
+    border-color: var(--gold);
+  }
+
+  .paragraph-box {
+    background: #F1F5F9;
+    border-left: 4px solid var(--gold);
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin: 12px 0 16px 0;
+  }
+  body.high-contrast .paragraph-box {
+    background: #1C1C1C;
+  }
+
+  .option {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 12px 14px;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    margin: 10px 0;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .option:hover {
+    border-color: var(--gold);
+    background: #FFFBEB;
+  }
+  body.high-contrast .option:hover { background: #222200; }
+
+  .btn {
+    background: var(--obsidian);
+    color: #FFFFFF;
+    border: 1px solid var(--gold);
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-right: 8px;
+    margin-top: 6px;
+  }
+  .btn-gold {
+    background: var(--gold);
+    color: #0F172A;
+  }
+  .feedback {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 8px;
+    display: none;
+    font-weight: 500;
+  }
+  .feedback.ok {
+    display: block;
+    background: var(--ok-bg);
+    color: var(--ok-text);
+    border-left: 4px solid var(--ok-border);
+  }
+  .feedback.err {
+    display: block;
+    background: var(--err-bg);
+    color: var(--err-text);
+    border-left: 4px solid var(--err-border);
+  }
+  .meter-wrap { margin-top: 14px; }
+  .meter {
+    height: 10px;
+    background: #E2E8F0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .meter-fill {
+    height: 100%;
+    width: 40%;
+    background: linear-gradient(90deg, var(--obsidian), var(--gold));
+  }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.88em;
+    padding: 18px;
+    border-top: 1px solid #CBD5E1;
+    margin-top: 26px;
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="badge">SECCIÓN 2 • COMPRENSIÓN LECTORA</span>
+      <h1>¿De qué trata el texto?</h1>
+      <p>Aprende a distinguir el tema, la idea principal y las ideas secundarias con apoyo audiovisual y lectura guiada.</p>
+    </div>
+    <div class="meta-pill">
+      <div><strong>Escuela:</strong> Escuela Bilingüe El Silencio</div>
+      <div><strong>Asignatura:</strong> Español (4.°, 5.° y 6.° grado)</div>
+      <div><strong>Autoría:</strong> Maestra Domitila Ábrego</div>
+      <div><strong>Licencia:</strong> CC BY-SA 4.0</div>
+    </div>
+  </div>
+</header>
+
+<div class="a11y-bar" role="region" aria-label="Controles de accesibilidad DUA">
+  <div class="a11y-inner">
+    <strong>DUA:</strong>
+    <button onclick="setFont(17)">Letra Normal</button>
+    <button onclick="setFont(20)">Grande</button>
+    <button onclick="setFont(23)">Extra Grande</button>
+    <button onclick="toggleContrast()">Alto Contraste</button>
+    <button class="gold" onclick="readSection()">Escuchar sección</button>
+    <button onclick="stopSpeech()">Detener voz</button>
+  </div>
+</div>
+
+<main class="container">
+  <section class="card" id="sec2-intro">
+    <h2>Video explicativo: Idea principal e ideas secundarias</h2>
+    <p>Observa el video de <strong>Miss Claudia de la Cruz</strong> para identificar cuál es la afirmación central de un párrafo y qué detalles la acompañan.</p>
+
+    <div class="video-wrap">
+      <iframe src="https://www.youtube.com/embed/PyCTNOq8SmU" title="Idea principal y secundarias para niños de primaria" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <p class="video-note">¿No carga el reproductor? Abre el <a href="https://www.youtube.com/watch?v=PyCTNOq8SmU" target="_blank" rel="noopener">enlace directo en YouTube</a> o consulta el resumen accesible.</p>
+
+    <details>
+      <summary>Resumen accesible del video (DUA / sin conexión)</summary>
+      <ul>
+        <li><strong>Idea principal:</strong> expresa lo más importante y preciso que el autor quiere transmitir.</li>
+        <li><strong>Ideas secundarias:</strong> amplían, ejemplifican, describen o comentan la idea principal.</li>
+        <li><strong>Pasos para hallarla:</strong> leer con atención y responder <em>¿de qué o de quién se habla?</em> y <em>¿qué se dice sobre eso?</em></li>
+        <li><strong>Ejemplo del delfín:</strong> la idea principal es que posee distintas formas de comunicarse; las secundarias detallan señales vocales, golpes de cola y golpes de aleta.</li>
+      </ul>
+    </details>
+
+    <div class="meter-wrap">
+      <small>Avance de la ruta: <strong>Sección 2 de 5 (Análisis)</strong></small>
+      <div class="meter"><div class="meter-fill"></div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Guía rápida para diferenciar elementos</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Elemento</th>
+          <th>Pregunta clave</th>
+          <th>Ejemplo escolar</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Tema</strong></td>
+          <td>¿De qué o de quién habla?</td>
+          <td>La siembra del huerto escolar</td>
+        </tr>
+        <tr>
+          <td><strong>Idea principal</strong></td>
+          <td>¿Qué es lo más importante que dice?</td>
+          <td>El huerto escolar nos enseña a trabajar en equipo y cuidar el ambiente.</td>
+        </tr>
+        <tr>
+          <td><strong>Ideas secundarias</strong></td>
+          <td>¿Qué detalles apoyan la idea?</td>
+          <td>Regamos las plantas cada mañana y usamos abono orgánico.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Práctica: identifica la idea principal</h2>
+    <div class="paragraph-box" id="parrafo-practica">
+      «En la biblioteca de la escuela hay libros de cuentos, ciencias e historia. Cada semana, los estudiantes de sexto grado ayudan a ordenar los estantes y recomiendan lecturas a los más pequeños. Gracias a este cuidado diario, todos encontramos fácilmente los libros que necesitamos.»
+    </div>
+
+    <label class="option"><input type="radio" name="q2" value="a"> Hay libros de ciencias e historia.</label>
+    <label class="option"><input type="radio" name="q2" value="b"> El cuidado compartido de la biblioteca permite que todos encuentren sus libros con facilidad.</label>
+    <label class="option"><input type="radio" name="q2" value="c"> Los estudiantes recomiendan cuentos a los más pequeños.</label>
+
+    <button class="btn btn-gold" onclick="checkQ2()">Comprobar respuesta</button>
+    <button class="btn" onclick="resetQ2()">Limpiar</button>
+    <div id="fb-q2" class="feedback" role="status" aria-live="polite"></div>
+  </section>
+
+  <footer>
+    Escuela Bilingüe El Silencio &bull; Maestra Domitila Ábrego &bull; Video: Miss Claudia de la Cruz (YouTube) &bull; Licencia CC BY-SA 4.0
+  </footer>
+</main>
+
+<script>
+  function setFont(px) {
+    document.documentElement.style.setProperty('--font-size', px + 'px');
+  }
+  function toggleContrast() {
+    document.body.classList.toggle('high-contrast');
+  }
+  function readSection() {
+    stopSpeech();
+    if (!('speechSynthesis' in window)) {
+      alert('Tu navegador no soporta lectura en voz alta.');
+      return;
+    }
+    const text = document.getElementById('sec2-intro').innerText + ' ' + document.getElementById('parrafo-practica').innerText;
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'es-ES';
+    utter.rate = 0.95;
+    window.speechSynthesis.speak(utter);
+  }
+  function stopSpeech() {
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  }
+  function checkQ2() {
+    const sel = document.querySelector('input[name="q2"]:checked');
+    const fb = document.getElementById('fb-q2');
+    if (!sel) {
+      fb.className = 'feedback err';
+      fb.textContent = 'Selecciona una opción antes de comprobar.';
+      return;
+    }
+    if (sel.value === 'b') {
+      fb.className = 'feedback ok';
+      fb.textContent = '¡Correcto! Esa oración resume la idea principal porque integra el propósito del cuidado compartido en todo el párrafo.';
+    } else {
+      fb.className = 'feedback err';
+      fb.textContent = 'Esa opción corresponde a un detalle o idea secundaria. Busca la oración que abarca todo el párrafo.';
+    }
+  }
+  function resetQ2() {
+    document.querySelectorAll('input[name="q2"]').forEach(r => r.checked = false);
+    const fb = document.getElementById('fb-q2');
+    fb.className = 'feedback';
+    fb.textContent = '';
+  }
+</script>
+</body>
+</html>
